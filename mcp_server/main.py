@@ -300,18 +300,28 @@ async def health_check() -> HealthResponse:
     Returns:
         HealthResponse with service status information.
     """
-    vs = get_vector_store()
-    rag_status = f"ok ({vs.collection_count()} docs)"
+    services: dict[str, str] = {
+        "dip_engine": "available (heuristic image analysis; not a trained model)",
+        "rag_engine": "unavailable",
+        "enso_engine": "available (local data file; freshness not independently verified)",
+        "geospatial_engine": "available (limited sample profiles; not a validated district dataset)",
+        "decision_engine": "available (rule-based scoring; not a calibrated forecast)",
+    }
+    try:
+        vs = get_vector_store()
+        services["rag_engine"] = f"ok ({vs.collection_count()} chunks)"
+    except Exception as exc:
+        logger.exception("Health check: RAG unavailable")
+        services["rag_engine"] = f"unavailable ({type(exc).__name__})"
+
+    overall_status = (
+        "healthy" if all(value.startswith(("ok", "available")) for value in services.values())
+        else "degraded"
+    )
     return HealthResponse(
-        status="healthy",
-        version="1.0.0",
-        services={
-            "dip_engine": "ok",
-            "rag_engine": rag_status,
-            "enso_engine": "ok",
-            "geospatial_engine": "ok",
-            "decision_engine": "ok",
-        },
+        status=overall_status,
+        version=app.version,
+        services=services,
     )
 
 
