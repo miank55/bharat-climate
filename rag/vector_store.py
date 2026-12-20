@@ -133,7 +133,20 @@ class VectorStore:
 
         where_filter: dict[str, Any] | None = None
         if event_type_filter:
-            where_filter = {"event_type": {"$eq": event_type_filter}}
+            # Stored metadata uses title-case labels (for example, "Heatwave"),
+            # while the API accepts lower-case values. Normalize at the boundary.
+            canonical_types = {
+                "heatwave": "Heatwave",
+                "drought": "Drought",
+                "flood": "Flood",
+                "cyclone": "Cyclone",
+            }
+            normalized_type = canonical_types.get(event_type_filter.strip().lower())
+            if normalized_type is None:
+                raise ValueError(
+                    "event_type_filter must be one of: heatwave, drought, flood, cyclone"
+                )
+            where_filter = {"event_type": {"$eq": normalized_type}}
 
         try:
             results = self.collection.query(
@@ -156,7 +169,7 @@ class VectorStore:
                 output.append({
                     "text": doc,
                     "metadata": meta,
-                    "similarity": round(similarity, 4),
+                    "similarity_score": round(similarity, 4),
                     "distance": round(dist, 4),
                 })
 
