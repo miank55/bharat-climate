@@ -35,6 +35,9 @@ def generate_synthetic_imd_data() -> dict:
     data = {
         "generated_at": datetime.now().isoformat(),
         "data_source": "Synthetic IMD-like data for demo",
+        "data_type": "synthetic_demo",
+        "authoritative": False,
+        "warning": "Synthetic demonstration data; not an IMD observation.",
         "states": {}
     }
     
@@ -159,6 +162,9 @@ def generate_synthetic_ndvi_data() -> dict:
     return {
         "generated_at": datetime.now().isoformat(),
         "data_source": "Synthetic NDVI-like data",
+        "data_type": "synthetic_demo",
+        "authoritative": False,
+        "warning": "Synthetic demonstration data; not ISRO/NASA vegetation observation.",
         "ndvi_by_month": {
             "Maharashtra": {
                 "avg_ndvi": 0.45,

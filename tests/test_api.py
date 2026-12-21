@@ -47,3 +47,11 @@ def test_temperature_prediction_endpoint_validates_coordinates() -> None:
         },
     )
     assert response.status_code == 422
+
+
+def test_source_status_endpoint_discloses_synthetic_limitations() -> None:
+    response = client.get("/sources/status")
+    assert response.status_code == 200
+    body = response.json()
+    assert "sources" in body
+    assert "limitations" in body

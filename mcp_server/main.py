@@ -1,8 +1,8 @@
 """
-Bharat Climate Sentinel — MCP Server
+Bharat Climate Sentinel — Climate Intelligence REST API
 
-FastAPI application exposing climate hazard detection tools as REST endpoints.
-Implements the Model Context Protocol (MCP) tool interface pattern.
+FastAPI application exposing climate hazard detection and temperature prediction
+as REST endpoints. This implementation is not an MCP protocol server.
 
 Features:
   - Digital Image Processing (DIP) for hazard detection
@@ -10,6 +10,7 @@ Features:
   - ENSO phase classification
   - Geospatial risk assessment
   - Multi-source advisory generation
+  - Experimental Kaggle-trained Tmax/Tmin prediction
 """
 
 import logging
@@ -51,6 +52,7 @@ from utils.geospatial import get_district_risk
 from utils.decision_engine import generate_advisory
 from utils.logger import setup_logging
 from predictions.temperature import TemperatureModelError, TemperaturePredictionService
+from utils.source_status import get_source_status
 
 setup_logging()
 logger = logging.getLogger(__name__)
@@ -307,7 +309,14 @@ async def root() -> dict[str, str]:
         "documentation": "/docs",
         "health": "/health",
         "temperature_status": "/temperature/models",
+        "data_sources": "/sources/status",
     }
+
+
+@app.get("/sources/status", tags=["System"])
+async def source_status() -> dict[str, Any]:
+    """Report data source provenance and live-adapter availability."""
+    return get_source_status()
 
 @app.get("/health", response_model=HealthResponse, tags=["System"])
 async def health_check() -> HealthResponse:
