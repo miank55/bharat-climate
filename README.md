@@ -1,8 +1,10 @@
-# Bharat Climate Sentinel — MCP Server
+# Bharat Climate Sentinel — Climate Intelligence REST API
 
 **Extreme Climate Intelligence for India using MCP + RAG + DIP + Geospatial AI**
 
-A FastAPI-based Model Context Protocol (MCP) server that provides real-time climate hazard detection and advisory generation for Indian districts. Combines satellite image analysis, historical retrieval, ENSO classification, and geospatial risk assessment.
+A FastAPI-based climate intelligence REST service for Indian districts. It combines satellite image analysis, historical retrieval, ENSO classification, geospatial risk assessment and experimental temperature prediction.
+
+> This application implements FastAPI REST endpoints. It is **not** currently an MCP protocol server.
 
 ## Features
 

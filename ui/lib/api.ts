@@ -1,4 +1,12 @@
-import type { DIPResult, ENSOResult, HistoricalEvent, AdvisoryResult } from "./types";
+import type {
+  DIPResult,
+  ENSOResult,
+  HistoricalEvent,
+  AdvisoryResult,
+  TemperatureModelStatus,
+  TemperaturePredictionRequest,
+  TemperaturePredictionResult,
+} from "./types";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
@@ -67,4 +75,18 @@ export async function generateAdvisory(
     throw new Error(err.error ?? `Advisory failed: ${res.status}`);
   }
   return res.json();
+}
+
+export async function getTemperatureModelStatus(): Promise<TemperatureModelStatus> {
+  return request<TemperatureModelStatus>("/temperature/models");
+}
+
+export async function predictTemperature(
+  payload: TemperaturePredictionRequest
+): Promise<TemperaturePredictionResult> {
+  return request<TemperaturePredictionResult>("/temperature/predict", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
 }

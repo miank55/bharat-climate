@@ -151,6 +151,8 @@ class ENSOResult(BaseModel):
         ...,
         description="Impact description for Indian monsoon patterns"
     )
+    data_status: Optional[str] = Field(None, description="Observed file or unavailable fallback")
+    source: Optional[str] = Field(None, description="Source attribution for ENSO data")
 
 
 class GeospatialResult(BaseModel):

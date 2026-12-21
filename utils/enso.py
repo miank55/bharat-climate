@@ -39,8 +39,10 @@ def get_current_enso() -> dict[str, any]:
         "phase": "NORMAL",
         "oni_value": 0.0,
         "year": 2024,
-        "description": "ENSO currently in neutral phase with balanced ocean-atmosphere conditions.",
-        "monsoon_impact": "ENSO in neutral phase. Standard monsoon patterns expected.",
+        "data_status": "unavailable",
+        "source": "No authoritative ONI source file is currently configured.",
+        "description": "ENSO data is unavailable; neutral status is a fallback placeholder, not an observation.",
+        "monsoon_impact": "Monsoon impact cannot be inferred without a current authoritative ONI observation.",
     }
 
 
@@ -107,6 +109,8 @@ def _load_enso_data() -> dict[str, any] | None:
             "phase": phase,
             "oni_value": round(oni_value, 2),
             "year": year,
+            "data_status": "observed_file",
+            "source": "Local ONI CSV configured by ENSO_DATA_FILE",
             "description": description,
             "monsoon_impact": monsoon_impact,
         }

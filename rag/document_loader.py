@@ -64,6 +64,8 @@ def load_and_chunk_all(
                         "source_file": file_path.name,
                         "chunk_index": chunk_idx,
                         "event_type": _infer_event_type(chunk),
+                        "data_type": "retrieved_document",
+                        "source_attribution": f"Local report: {file_path.name}",
                     },
                 })
 

@@ -163,9 +163,10 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 
 
 app = FastAPI(
-    title="Bharat Climate Sentinel — MCP Server",
+    title="Bharat Climate Sentinel — Climate Intelligence REST API",
     description=(
-        "Extreme Climate Intelligence for India using MCP + RAG + DIP + Geospatial AI.\n\n"
+        "Climate intelligence REST API for India using RAG + DIP + geospatial analysis.\n\n"
+        "This implementation is a FastAPI REST service; it is not an MCP protocol server.\n\n"
         "Exposes tools for detecting heatwave, drought, flood, and cyclone hazards "
         "using satellite image analysis, historical RAG retrieval, ENSO classification, "
         "and geospatial district risk scoring."
@@ -296,6 +297,17 @@ async def general_exception_handler(request: Request, exc: Exception) -> JSONRes
 
 
 # ─── Health Check ──────────────────────────────────────────────────────────
+
+@app.get("/", tags=["System"])
+async def root() -> dict[str, str]:
+    """Provide a concise API discovery response."""
+    return {
+        "name": "Bharat Climate Sentinel",
+        "description": "FastAPI climate intelligence REST service",
+        "documentation": "/docs",
+        "health": "/health",
+        "temperature_status": "/temperature/models",
+    }
 
 @app.get("/health", response_model=HealthResponse, tags=["System"])
 async def health_check() -> HealthResponse:

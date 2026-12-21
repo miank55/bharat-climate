@@ -13,6 +13,8 @@ export interface ENSOResult {
   year: number;
   monsoon_impact: string;
   description?: string;
+  data_status?: "observed_file" | "unavailable";
+  source?: string;
 }
 
 export interface GeospatialResult {
@@ -40,4 +42,35 @@ export interface AdvisoryResult {
   advisory_text: string;
   recommended_actions: string[];
   risk_score_composite: number;
+}
+
+export interface TemperatureModelStatus {
+  available: boolean;
+  models_dir: string;
+  model_type?: string;
+  forecast_horizon?: string;
+  features: string[];
+  experimental: boolean;
+  error?: string;
+}
+
+export interface TemperaturePredictionRequest {
+  target_date: string;
+  latitude: number;
+  longitude: number;
+  tmax_c: number;
+  tmin_c: number;
+  tmax_lag1: number;
+  tmin_lag1: number;
+}
+
+export interface TemperaturePredictionResult {
+  target_date: string;
+  latitude: number;
+  longitude: number;
+  tmax_c: number;
+  tmin_c: number;
+  prediction_type: "experimental_ml_prediction";
+  forecast_horizon: string;
+  limitations: string[];
 }
