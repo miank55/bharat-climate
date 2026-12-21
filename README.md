@@ -98,6 +98,18 @@ A FastAPI-based Model Context Protocol (MCP) server that provides real-time clim
 
 ## Usage
 
+### Experimental temperature prediction
+
+Set `TEMPERATURE_MODELS_DIR` to the directory containing the existing Kaggle assets:
+
+```bash
+TEMPERATURE_MODELS_DIR=D:\Projects\Projects\models\temperature
+```
+
+The API exposes `GET /temperature/models` and `POST /temperature/predict`. Both files
+remain external to the repository and are loaded read-only. Predictions are
+experimental ML outputs, not operational forecasts or guaranteed accuracy estimates.
+
 ### Running the Server
 
 ```bash

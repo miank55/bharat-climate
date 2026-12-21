@@ -5,6 +5,7 @@ Defines request/response models for all API endpoints with
 comprehensive validation and documentation.
 """
 
+from datetime import date
 from typing import Any, Optional
 
 from pydantic import BaseModel, Field, field_validator
@@ -229,3 +230,48 @@ class AdvisoryResult(BaseModel):
     risk_score_composite: float = Field(
         ..., ge=0, le=100, description="Composite risk score across all sources"
     )
+
+
+class TemperaturePredictionRequest(BaseModel):
+    """Request for an experimental next-day temperature prediction."""
+
+    target_date: date = Field(..., description="Forecast target date")
+    latitude: float = Field(..., ge=6.0, le=38.0, description="Grid latitude")
+    longitude: float = Field(..., ge=66.0, le=99.0, description="Grid longitude")
+    tmax_c: float = Field(..., description="Current observed Tmax in degrees Celsius")
+    tmin_c: float = Field(..., description="Current observed Tmin in degrees Celsius")
+    tmax_lag1: float = Field(..., description="Previous-day Tmax in degrees Celsius")
+    tmin_lag1: float = Field(..., description="Previous-day Tmin in degrees Celsius")
+
+    @field_validator("tmin_c")
+    @classmethod
+    def validate_minimum_temperature(cls, value: float, info: Any) -> float:
+        tmax = info.data.get("tmax_c")
+        if tmax is not None and value > tmax:
+            raise ValueError("tmin_c must be less than or equal to tmax_c")
+        return value
+
+    @field_validator("tmin_lag1")
+    @classmethod
+    def validate_lag_temperature(cls, value: float, info: Any) -> float:
+        tmax_lag1 = info.data.get("tmax_lag1")
+        if tmax_lag1 is not None and value > tmax_lag1:
+            raise ValueError("tmin_lag1 must be less than or equal to tmax_lag1")
+        return value
+
+
+class TemperaturePredictionResponse(BaseModel):
+    """Experimental next-day temperature prediction response."""
+
+    target_date: date
+    latitude: float
+    longitude: float
+    tmax_c: float = Field(..., description="Experimental predicted next-day Tmax")
+    tmin_c: float = Field(..., description="Experimental predicted next-day Tmin")
+    prediction_type: str = "experimental_ml_prediction"
+    forecast_horizon: str = "Next day"
+    limitations: list[str] = [
+        "Experimental model output, not an operational forecast.",
+        "Valid for the IMD 1-degree gridded-temperature context.",
+        "Accuracy estimates must not be presented as guaranteed future performance.",
+    ]

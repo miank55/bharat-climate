@@ -1,12 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ImageUploader from "@/components/ImageUploader";
 import HazardSelector from "@/components/HazardSelector";
 import DIPResultCard from "@/components/DIPResultCard";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import { detectHazard } from "@/lib/api";
 import type { DIPResult } from "@/lib/types";
+
+interface LocationData {
+  states: Record<string, { cities: string[]; lat: number; lon: number }>;
+}
 
 export default function HomePage() {
   const [hazardType, setHazardType] = useState<string>("heatwave");
@@ -16,6 +20,40 @@ export default function HomePage() {
   const [loading, setLoading] = useState(false);
   const [demoLoading, setDemoLoading] = useState(false);
   const [error, setError] = useState<string>("");
+  const [selectedState, setSelectedState] = useState<string>("Maharashtra");
+  const [selectedCity, setSelectedCity] = useState<string>("Mumbai");
+  const [states, setStates] = useState<string[]>([]);
+  const [cities, setCities] = useState<string[]>([]);
+  const [locationData, setLocationData] = useState<LocationData | null>(null);
+
+  // Load location data
+  useEffect(() => {
+    const loadLocations = async () => {
+      try {
+        const response = await fetch("/india_locations.json");
+        const data = await response.json();
+        setLocationData(data);
+        const stateList = Object.keys(data.states).sort();
+        setStates(stateList);
+        setSelectedState(stateList[0]);
+        setCities(data.states[stateList[0]]?.cities || []);
+        setSelectedCity(data.states[stateList[0]]?.cities[0] || "");
+      } catch (err) {
+        console.error("Failed to load location data:", err);
+      }
+    };
+    loadLocations();
+  }, []);
+
+  // Update cities when state changes
+  const handleStateChange = (state: string) => {
+    setSelectedState(state);
+    if (locationData) {
+      const citiesList = locationData.states[state]?.cities || [];
+      setCities(citiesList);
+      setSelectedCity(citiesList[0] || "");
+    }
+  };
 
   const handleImageSelect = (file: File, preview: string) => {
     setImageFile(file);
@@ -90,9 +128,49 @@ export default function HomePage() {
             <HazardSelector value={hazardType} onChange={handleHazardChange} />
           </div>
 
+          {/* Location Selector */}
+          <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm space-y-4">
+            <h2 className="text-lg font-semibold text-gray-800 mb-4">2. Select Location</h2>
+            
+            {/* State Selector */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">State</label>
+              <select
+                value={selectedState}
+                onChange={(e) => handleStateChange(e.target.value)}
+                className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+              >
+                {states.map((state) => (
+                  <option key={state} value={state}>{state}</option>
+                ))}
+              </select>
+            </div>
+
+            {/* City Selector */}
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">City</label>
+              <select
+                value={selectedCity}
+                onChange={(e) => setSelectedCity(e.target.value)}
+                className="w-full border border-gray-300 rounded-xl px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+              >
+                {cities.map((city) => (
+                  <option key={city} value={city}>{city}</option>
+                ))}
+              </select>
+            </div>
+
+            {/* Display selected location info */}
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mt-3">
+              <p className="text-sm text-blue-800">
+                <span className="font-semibold">📍 Selected Area:</span> {selectedCity}, {selectedState}
+              </p>
+            </div>
+          </div>
+
           {/* Upload or Demo */}
           <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm space-y-4">
-            <h2 className="text-lg font-semibold text-gray-800">2. Provide Image</h2>
+            <h2 className="text-lg font-semibold text-gray-800">3. Provide Image</h2>
 
             <ImageUploader onImageSelect={handleImageSelect} />
 

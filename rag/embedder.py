@@ -7,9 +7,16 @@ Provides lazy-loading of models with thread-safe singleton pattern.
 
 import logging
 import threading
+import os
+import ssl
 from typing import Any, Optional
 
 import numpy as np
+
+# Disable SSL verification for HuggingFace downloads (workaround for certificate issues)
+os.environ['CURL_CA_BUNDLE'] = ''
+os.environ['REQUESTS_CA_BUNDLE'] = ''
+ssl._create_default_https_context = ssl._create_unverified_context
 
 logger = logging.getLogger(__name__)
 

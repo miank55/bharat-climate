@@ -1,0 +1,184 @@
+{
+  "states": {
+    "Andhra Pradesh": {
+      "cities": ["Hyderabad", "Visakhapatnam", "Vijayawada", "Guntur", "Tirupati", "Rajahmundry", "Nellore"],
+      "lat": 15.9129,
+      "lon": 79.7400
+    },
+    "Arunachal Pradesh": {
+      "cities": ["Itanagar", "Papum Pare", "Pasighat", "Tezu", "Dibrugarh"],
+      "lat": 28.2180,
+      "lon": 94.7278
+    },
+    "Assam": {
+      "cities": ["Guwahati", "Silchar", "Dibrugarh", "Nagaon", "Tinsukia", "Barpeta", "Karimganj"],
+      "lat": 26.1445,
+      "lon": 91.7362
+    },
+    "Bihar": {
+      "cities": ["Patna", "Gaya", "Bhagalpur", "Munger", "Madhubani", "Araria", "Darbhanga"],
+      "lat": 25.5941,
+      "lon": 85.1376
+    },
+    "Chhattisgarh": {
+      "cities": ["Raipur", "Bhilai", "Durg", "Rajnandgaon", "Raigarh", "Bilaspur"],
+      "lat": 21.2787,
+      "lon": 81.8661
+    },
+    "Goa": {
+      "cities": ["Panaji", "Margao", "Vasco da Gama", "Mapusa", "Belgaum"],
+      "lat": 15.2993,
+      "lon": 73.8243
+    },
+    "Gujarat": {
+      "cities": ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Jamnagar", "Junagadh", "Gandhinagar"],
+      "lat": 22.2587,
+      "lon": 71.1924
+    },
+    "Haryana": {
+      "cities": ["Chandigarh", "Faridabad", "Gurgaon", "Hisar", "Rohtak", "Karnal"],
+      "lat": 29.0588,
+      "lon": 77.0745
+    },
+    "Himachal Pradesh": {
+      "cities": ["Shimla", "Solan", "Mandi", "Kangra", "Kulu", "Dehradun"],
+      "lat": 31.7335,
+      "lon": 77.1910
+    },
+    "Jharkhand": {
+      "cities": ["Ranchi", "Jamshedpur", "Dhanbad", "Giridih", "Bokaro", "Hazaribag"],
+      "lat": 23.6102,
+      "lon": 85.2799
+    },
+    "Karnataka": {
+      "cities": ["Bengaluru", "Mysuru", "Mangaluru", "Belagavi", "Kalaburagi", "Hubballi", "Davangere"],
+      "lat": 15.3173,
+      "lon": 75.7139
+    },
+    "Kerala": {
+      "cities": ["Thiruvananthapuram", "Kottayam", "Kochi", "Kannur", "Kozhikode", "Ernakulam"],
+      "lat": 10.8505,
+      "lon": 76.2711
+    },
+    "Madhya Pradesh": {
+      "cities": ["Bhopal", "Indore", "Jabalpur", "Gwalior", "Ujjain", "Sagar", "Dewas"],
+      "lat": 22.9375,
+      "lon": 78.6553
+    },
+    "Maharashtra": {
+      "cities": ["Mumbai", "Pune", "Nagpur", "Nashik", "Aurangabad", "Solapur", "Thane"],
+      "lat": 19.7515,
+      "lon": 75.7139
+    },
+    "Manipur": {
+      "cities": ["Imphal", "Bishnupur", "Thoubal", "Churachandpur"],
+      "lat": 24.6637,
+      "lon": 93.9063
+    },
+    "Meghalaya": {
+      "cities": ["Shillong", "Tura", "Nongpoh", "Jowai"],
+      "lat": 25.4670,
+      "lon": 91.8760
+    },
+    "Mizoram": {
+      "cities": ["Aizawl", "Lunglei", "Saiha", "Kolasib"],
+      "lat": 23.1645,
+      "lon": 92.9376
+    },
+    "Nagaland": {
+      "cities": ["Kohima", "Dimapur", "Mokokchung", "Tuensang"],
+      "lat": 26.1584,
+      "lon": 94.5624
+    },
+    "Odisha": {
+      "cities": ["Bhubaneswar", "Cuttack", "Rourkela", "Balasore", "Sambalpur", "Berhampur"],
+      "lat": 20.9517,
+      "lon": 85.0985
+    },
+    "Punjab": {
+      "cities": ["Chandigarh", "Ludhiana", "Amritsar", "Patiala", "Jalandhar", "Bathinda"],
+      "lat": 31.1471,
+      "lon": 75.3412
+    },
+    "Rajasthan": {
+      "cities": ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Ajmer", "Bikaner", "Alwar"],
+      "lat": 27.0238,
+      "lon": 74.2179
+    },
+    "Sikkim": {
+      "cities": ["Gangtok", "Pelling", "Namchi", "Gyalshing"],
+      "lat": 27.5330,
+      "lon": 88.5122
+    },
+    "Tamil Nadu": {
+      "cities": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem", "Tirunelveli"],
+      "lat": 11.1271,
+      "lon": 78.6569
+    },
+    "Telangana": {
+      "cities": ["Hyderabad", "Warangal", "Karimnagar", "Nizamabad", "Khammam"],
+      "lat": 15.3173,
+      "lon": 78.4740
+    },
+    "Tripura": {
+      "cities": ["Agartala", "Dharmanagar", "Ambassa", "Kailasahar"],
+      "lat": 23.4241,
+      "lon": 91.9250
+    },
+    "Uttar Pradesh": {
+      "cities": ["Lucknow", "Kanpur", "Varanasi", "Agra", "Noida", "Ghaziabad", "Meerut"],
+      "lat": 26.8467,
+      "lon": 80.9462
+    },
+    "Uttarakhand": {
+      "cities": ["Dehradun", "Haridwar", "Almora", "Nainital", "Rishikesh", "Pithoragarh"],
+      "lat": 30.0668,
+      "lon": 79.0193
+    },
+    "West Bengal": {
+      "cities": ["Kolkata", "Howrah", "Durgapur", "Siliguri", "Darjeeling", "Asansol"],
+      "lat": 24.7641,
+      "lon": 88.3760
+    },
+    "Andaman and Nicobar Islands": {
+      "cities": ["Port Blair", "Car Nicobar"],
+      "lat": 11.7401,
+      "lon": 92.6586
+    },
+    "Chandigarh": {
+      "cities": ["Chandigarh"],
+      "lat": 30.7333,
+      "lon": 76.7794
+    },
+    "Dadra and Nagar Haveli and Daman and Diu": {
+      "cities": ["Silvassa", "Daman", "Diu"],
+      "lat": 20.1809,
+      "lon": 73.4047
+    },
+    "Delhi": {
+      "cities": ["New Delhi", "Delhi", "Noida", "Ghaziabad"],
+      "lat": 28.7041,
+      "lon": 77.1025
+    },
+    "Jammu and Kashmir": {
+      "cities": ["Srinagar", "Jammu", "Leh", "Anantnag", "Samba"],
+      "lat": 33.7782,
+      "lon": 76.5769
+    },
+    "Ladakh": {
+      "cities": ["Leh", "Kargil"],
+      "lat": 33.9391,
+      "lon": 77.5771
+    },
+    "Lakshadweep": {
+      "cities": ["Kavaratti"],
+      "lat": 10.5667,
+      "lon": 72.7417
+    },
+    "Puducherry": {
+      "cities": ["Puducherry", "Yanam", "Karaikal"],
+      "lat": 11.9416,
+      "lon": 79.8083
+    }
+  }
+}

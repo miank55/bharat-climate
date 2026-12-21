@@ -5,7 +5,8 @@ import path from "path";
 const FASTAPI_URL = process.env.FASTAPI_URL ?? "http://localhost:8000";
 
 // FastAPI only allows paths inside its data/reports directory
-const FASTAPI_ROOT = process.env.FASTAPI_ROOT ?? path.resolve("d:/bharat-climate");
+// Use the correct path to the project root
+const FASTAPI_ROOT = process.env.FASTAPI_ROOT ?? path.resolve(__dirname, "../../../../../");
 const UPLOAD_DIR = path.join(FASTAPI_ROOT, "data", "reports");
 
 export async function POST(req: NextRequest) {

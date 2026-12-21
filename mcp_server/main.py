@@ -36,6 +36,8 @@ from mcp_server.schemas import (
     HistoricalEvent,
     HistoryRequest,
     HazardImageRequest,
+    TemperaturePredictionRequest,
+    TemperaturePredictionResponse,
 )
 from dip.image_processor import (
     detect_cyclone,
@@ -48,6 +50,7 @@ from utils.enso import get_current_enso
 from utils.geospatial import get_district_risk
 from utils.decision_engine import generate_advisory
 from utils.logger import setup_logging
+from predictions.temperature import TemperatureModelError, TemperaturePredictionService
 
 setup_logging()
 logger = logging.getLogger(__name__)
@@ -59,6 +62,7 @@ ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000,http://loc
 HAZARD_TYPES = {"heatwave", "drought", "flood", "cyclone"}
 
 _vector_store: VectorStore | None = None
+_temperature_service = TemperaturePredictionService()
 
 
 def _validate_image_path(image_path: str) -> Path:
@@ -300,19 +304,70 @@ async def health_check() -> HealthResponse:
     Returns:
         HealthResponse with service status information.
     """
-    vs = get_vector_store()
-    rag_status = f"ok ({vs.collection_count()} docs)"
+    try:
+        vs = get_vector_store()
+        rag_status = f"ok ({vs.collection_count()} docs)"
+    except Exception as exc:
+        rag_status = f"degraded ({type(exc).__name__})"
+
+    temperature_status = _temperature_service.status()
+    temperature_status_text = (
+        "ok" if temperature_status["available"] else "degraded (model unavailable)"
+    )
     return HealthResponse(
-        status="healthy",
-        version="1.0.0",
+        status="healthy" if rag_status.startswith("ok") and temperature_status["available"] else "degraded",
+        version="2.1.0",
         services={
             "dip_engine": "ok",
             "rag_engine": rag_status,
             "enso_engine": "ok",
             "geospatial_engine": "ok",
             "decision_engine": "ok",
+            "temperature_model": temperature_status_text,
         },
     )
+
+
+@app.get("/temperature/models", tags=["Temperature"])
+async def temperature_model_status() -> dict[str, Any]:
+    """Report availability and metadata of the external Kaggle temperature models."""
+    return _temperature_service.status()
+
+
+@app.post(
+    "/temperature/predict",
+    response_model=TemperaturePredictionResponse,
+    tags=["Temperature"],
+)
+async def predict_temperature(
+    request: TemperaturePredictionRequest,
+) -> TemperaturePredictionResponse:
+    """Generate an experimental next-day Tmax/Tmin prediction."""
+    try:
+        result = _temperature_service.predict(
+            target_date=request.target_date,
+            latitude=request.latitude,
+            longitude=request.longitude,
+            tmax_c=request.tmax_c,
+            tmin_c=request.tmin_c,
+            tmax_lag1=request.tmax_lag1,
+            tmin_lag1=request.tmin_lag1,
+        )
+        return TemperaturePredictionResponse(
+            target_date=request.target_date,
+            latitude=request.latitude,
+            longitude=request.longitude,
+            tmax_c=result.tmax_c,
+            tmin_c=result.tmin_c,
+        )
+    except (ValueError, TemperatureModelError) as exc:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc))
+    except Exception as exc:
+        logger.error("TEMPERATURE_PREDICTION_FAILED: %s", exc, exc_info=True)
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"Temperature model unavailable: {exc}",
+        )
 
 
 # ─── Hazard Detection Endpoints ────────────────────────────────────────────
